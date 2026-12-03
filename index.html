@@ -70,11 +70,16 @@
       </section>
       <section id="cardView" class="hidden">
         <h1>Reward Club</h1><p class="sub">A little thank-you for every visit.</p>
-        <p class="rule">Earn <strong>1 stamp</strong> with every purchase of <strong>PKR 1,000 or more</strong>. Collect all <strong>5 stamps</strong> and receive <strong>one free set of nails of your choice</strong>.</p>
+       <p class="rule">Earn <strong>1 stamp</strong> with every purchase of <strong>PKR 1,000 or more</strong>. Get <strong>20% OFF on your 5th purchase</strong> and unlock <strong>one free set of nails</strong> after completing 5 stamps!</p>
         <div class="headrow"><strong id="customerName" style="font-size:12px">Your stamps</strong><span class="count" id="stampCount">00 / 05</span></div>
         <div class="stamps" id="stampBoxes"></div><div class="progress"><span id="progressFill" style="width:0%"></span></div>
         <p id="progressText" class="sub">Five qualifying purchases unlock your reward.</p>
-        <div class="reward"><small>Your reward</small><strong>One free set of nails of your choice</strong><p id="rewardStatus" class="sub"></p></div>
+        <div class="reward">
+  <small>Your reward</small>
+  <strong>One free set of nails of your choice after 5 stamps!</strong>
+  <p class="sub">Plus, get 20% OFF on your 5th qualifying purchase!</p>
+  <p id="rewardStatus" class="sub"></p>
+</div>
         <p id="cardMessage" class="msg"></p>
       </section>
       <section id="adminView" class="hidden">
@@ -126,7 +131,7 @@
     for(let i=0;i<5;i++){const b=document.createElement("div");b.className="stamp"+(i<data.stamps?" on":"");b.textContent=i<data.stamps?"✓":"♡";$("stampBoxes").appendChild(b)}
     $("progressFill").style.width=(data.stamps/5*100)+"%";
     $("progressText").textContent=data.stamps>=5?"Your free set is ready to redeem!":(5-data.stamps)+" more qualifying purchase(s) to unlock your reward.";
-    $("rewardStatus").textContent=data.rewardReady?"Reward earned — please show this card to the salon.":"Your reward unlocks after five qualifying purchases.";
+    $("rewardStatus").textContent=data.rewardReady?"Reward earned —message Nails by Zarsha to claim your free set!":"Complete 5 qualifying purchases to unlock your free set!";
   }
   async function loadCard(){show("cardView");try{showCard(await api("get-card",{token:cardToken}))}catch(e){$("cardMessage").textContent=errorText(e)}}
   if(showAdmin) show("adminView"); else if(cardToken) loadCard(); else show("registerView");
