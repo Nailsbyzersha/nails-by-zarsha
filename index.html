@@ -51,6 +51,22 @@
           <button class="full" id="registerButton" type="submit">Create my loyalty card</button>
         </form>
         <div id="registerMessage" class="msg" role="status"></div>
+        <p class="sub" style="text-align:center;margin-top:16px">Already registered?
+          <button class="secondary" id="showCustomerLoginButton" type="button">Log in</button>
+        </p>
+      </section>
+      <section id="customerLoginView" class="hidden">
+        <h1>Welcome back</h1>
+        <p class="sub">Enter the same name and phone number you used when registering.</p>
+        <form id="customerLoginForm">
+          <label for="loginCustomerName">Your name</label>
+          <input id="loginCustomerName" maxlength="80" autocomplete="name" required>
+          <label for="loginCustomerPhone">Phone number</label>
+          <input id="loginCustomerPhone" maxlength="30" autocomplete="tel" placeholder="03XX XXXXXXX" required>
+          <button class="full" id="customerLoginButton" type="submit">Open my loyalty card</button>
+        </form>
+        <div id="customerLoginMessage" class="msg" role="status"></div>
+        <button class="secondary full" id="backToRegisterButton" type="button">Back to registration</button>
       </section>
       <section id="cardView" class="hidden">
         <h1>Reward Club</h1><p class="sub">A little thank-you for every visit.</p>
@@ -92,7 +108,7 @@
   const params = new URLSearchParams(location.search);
   const cardToken = params.get("card") || "";
   const showAdmin = params.get("admin") === "1";
-  function show(id){["registerView","cardView","adminView"].forEach(x=>$(x).classList.add("hidden"));$(id).classList.remove("hidden")}
+  function show(id){["registerView","customerLoginView","cardView","adminView"].forEach(x=>$(x).classList.add("hidden"));$(id).classList.remove("hidden")}
   function errorText(err){return err?.message || "Something went wrong. Please try again."}
   async function api(action, data={}) {
     const {data:{session}} = await supabaseClient.auth.getSession();
@@ -121,6 +137,33 @@
       const result=await api("register",{name:$("name").value,phone:$("phone").value,email:$("email").value});
       location.href=location.pathname+"?card="+encodeURIComponent(result.cardToken);
     }catch(err){$("registerMessage").textContent=errorText(err);btn.disabled=false;btn.textContent="Create my loyalty card"}
+  });
+
+  $("showCustomerLoginButton").addEventListener("click",()=>{
+    $("customerLoginMessage").textContent="";
+    show("customerLoginView");
+  });
+  $("backToRegisterButton").addEventListener("click",()=>show("registerView"));
+
+  $("customerLoginForm").addEventListener("submit",async e=>{
+    e.preventDefault();
+    const btn=$("customerLoginButton");
+    btn.disabled=true;
+    btn.textContent="Finding your card…";
+    $("customerLoginMessage").textContent="";
+    try{
+      const result=await api("login-card",{
+        name:$("loginCustomerName").value.trim(),
+        phone:$("loginCustomerPhone").value.trim()
+      });
+      if(!result.cardToken) throw new Error("Customer not found. Check your name and phone number.");
+      location.href=location.pathname+"?card="+encodeURIComponent(result.cardToken);
+    }catch(err){
+      $("customerLoginMessage").textContent=errorText(err);
+    }finally{
+      btn.disabled=false;
+      btn.textContent="Open my loyalty card";
+    }
   });
 
   $("loginButton").addEventListener("click",async()=>{
