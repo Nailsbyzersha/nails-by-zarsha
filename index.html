@@ -87,7 +87,7 @@
   const SUPABASE_URL = "https://bhnghmppchxwaflmqtfq.supabase.co";
   const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_6jMNC7LNeLnxnp8HPVMT6g_QtvKM_h1";
   const API_URL = SUPABASE_URL + "/functions/v1/loyalty-api";
-  const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+  const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
   const $ = id => document.getElementById(id);
   const params = new URLSearchParams(location.search);
   const cardToken = params.get("card") || "";
@@ -95,7 +95,7 @@
   function show(id){["registerView","cardView","adminView"].forEach(x=>$(x).classList.add("hidden"));$(id).classList.remove("hidden")}
   function errorText(err){return err?.message || "Something went wrong. Please try again."}
   async function api(action, data={}) {
-    const {data:{session}} = await supabase.auth.getSession();
+    const {data:{session}} = await supabaseClient.auth.getSession();
     const headers = {"Content-Type":"application/json","apikey":SUPABASE_PUBLISHABLE_KEY};
     if(session?.access_token) headers.Authorization = "Bearer " + session.access_token;
     const response = await fetch(API_URL, {method:"POST",headers,body:JSON.stringify({action,...data})});
@@ -126,7 +126,7 @@
   $("loginButton").addEventListener("click",async()=>{
     const btn=$("loginButton");btn.disabled=true;$("loginMessage").textContent="";
     try{
-      const {error}=await supabase.auth.signInWithPassword({email:$("adminEmail").value.trim(),password:$("adminPassword").value});
+      const {error}=await supabaseClient.auth.signInWithPassword({email:$("adminEmail").value.trim(),password:$("adminPassword").value});
       if(error) throw error;
       $("loginPanel").classList.add("hidden");$("dashboardPanel").classList.remove("hidden");
       $("signedInAs").textContent="Signed in as "+$("adminEmail").value.trim();await loadCustomers();
@@ -139,7 +139,7 @@
   }
   $("searchButton").addEventListener("click",loadCustomers);
   $("search").addEventListener("keydown",e=>{if(e.key==="Enter")loadCustomers()});
-  $("logoutButton").addEventListener("click",async()=>{await supabase.auth.signOut();$("dashboardPanel").classList.add("hidden");$("loginPanel").classList.remove("hidden");$("adminPassword").value="";show("adminView")});
+  $("logoutButton").addEventListener("click",async()=>{await supabaseClient.auth.signOut();$("dashboardPanel").classList.add("hidden");$("loginPanel").classList.remove("hidden");$("adminPassword").value="";show("adminView")});
 
   function renderCustomers(list){
     const root=$("customerResults");root.innerHTML="";
