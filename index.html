@@ -130,10 +130,13 @@
     $("stampBoxes").innerHTML="";
     for(let i=0;i<5;i++){const b=document.createElement("div");b.className="stamp"+(i<data.stamps?" on":"");b.textContent=i<data.stamps?"✓":"♡";$("stampBoxes").appendChild(b)}
     $("progressFill").style.width=(data.stamps/5*100)+"%";
-    $("progressText").textContent=data.stamps>=5?"Your free set is ready to redeem!":(5-data.stamps)+" more qualifying purchase(s) to unlock your reward.";
-  }   $("rewardStatus").textContent=data.rewardReady
-  ?"You've unlocked your free set! Message Nails by Zarsha to claim your reward. ♡"
-  :"Keep collecting stamps to unlock your free set. ♡";
+    $("progressText").textContent=data.stamps>=5
+      ?"Your free set is ready to redeem!"
+      :(5-data.stamps)+" more qualifying purchase(s) to unlock your reward.";
+    $("rewardStatus").textContent=data.rewardReady
+      ?"You've unlocked your free set! Message Nails by Zarsha to claim your reward. ♡"
+      :"Keep collecting stamps to unlock your free set. ♡";
+  }
 
   async function loadCard(){show("cardView");try{showCard(await api("get-card",{token:cardToken}))}catch(e){$("cardMessage").textContent=errorText(e)}}
   if(showAdmin) show("adminView"); else if(cardToken) loadCard(); else show("registerView");
