@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nails by Zarsha | Reward Club</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
+  <style>
+    :root{--paper:#fffaf9;--pink:#f2dce2;--pink-deep:#d9aab8;--rose:#a85f76;--ink:#30272a;--muted:#817277;--line:#ead9de;--white:#fff}
+    *{box-sizing:border-box}body{margin:0;min-height:100vh;background:#f8f2f1;color:var(--ink);font-family:"DM Sans",sans-serif;padding:26px 14px}
+    .wrap{width:min(100%,440px);margin:auto}.brand{margin:0 0 10px;color:var(--rose);font-size:11px;letter-spacing:.4px;text-transform:uppercase}
+    .card{background:var(--paper);border:1px solid var(--line);border-radius:8px;overflow:hidden;box-shadow:0 12px 34px #4c2b3610}
+    .top{height:4px;background:var(--pink-deep)}.content{padding:19px 20px}
+    h1{font-size:23px;line-height:1.2;margin:0;font-weight:600;letter-spacing:-.6px}
+    .sub{font-size:11px;color:var(--muted);margin:7px 0 13px;line-height:1.55}
+    .rule{border-top:1px solid var(--line);padding-top:11px;margin:0 0 16px;color:var(--muted);font-size:11px;line-height:1.6}
+    .rule strong{color:var(--rose)}label{display:block;font-size:11px;font-weight:600;margin:12px 0 5px}
+    input{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:5px;background:white;font:13px "DM Sans";color:var(--ink);outline:none}
+    input:focus{border-color:var(--rose)}button{border:0;background:var(--rose);color:white;padding:11px 15px;border-radius:5px;font:600 12px "DM Sans";cursor:pointer}
+    button.secondary{background:#f2dce2;color:#754353}button:disabled{opacity:.55;cursor:wait}.full{width:100%;margin-top:16px}
+    .msg{font-size:12px;line-height:1.5;margin-top:12px;color:var(--rose);overflow-wrap:anywhere}.muted{color:var(--muted)}
+    .headrow{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:16px 0 9px}
+    .count{font-size:12px;color:var(--rose);font-weight:700}.stamps{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+    .stamp{height:36px;border:1px solid var(--pink-deep);border-radius:5px;display:grid;place-items:center;color:var(--rose);background:white;font-size:17px}
+    .stamp.on{background:#e9c4cf}.progress{height:3px;background:#eee3e5;margin:11px 0 6px}.progress>span{display:block;height:100%;background:var(--rose)}
+    .reward{border-top:1px solid var(--line);margin-top:16px;padding-top:13px}.reward small{display:block;color:var(--muted);font-size:9px;letter-spacing:1.3px;text-transform:uppercase;margin-bottom:5px}
+    .reward strong{font-family:"Playfair Display",serif;font-size:19px;font-weight:600;color:#754353}
+    .footer{padding:11px 20px;border-top:1px solid var(--line);font-size:9px;color:var(--muted);display:flex;justify-content:space-between}
+    .row{display:flex;gap:8px;align-items:center}.row input{flex:1;min-width:0}.customer{border-top:1px solid var(--line);padding:12px 0}.customer:first-child{border-top:0}
+    .customer b{font-size:13px}.customer small{display:block;color:var(--muted);font-size:10px;margin-top:3px}.actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px}.actions input{max-width:125px}
+    .hidden{display:none!important}.tiny{font-size:10px;color:var(--muted)}
+    @media(max-width:360px){.content{padding:17px 16px}.footer{padding-inline:16px}.stamp{height:33px}}
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <p class="brand">Nails by Zarsha</p>
+  <main class="card">
+    <div class="top"></div>
+    <div class="content">
+      <section id="registerView" class="hidden">
+        <h1>Join the Reward Club</h1>
+        <p class="sub">Register once and keep your personal loyalty card on your phone.</p>
+        <p class="rule">Earn <strong>1 stamp</strong> for every purchase of <strong>PKR 1,000 or more</strong>. Collect <strong>5 stamps</strong> to receive <strong>one free set of nails of your choice</strong>.</p>
+        <form id="registerForm">
+          <label for="name">Your name</label><input id="name" name="name" maxlength="80" autocomplete="name" required>
+          <label for="phone">Phone number</label><input id="phone" name="phone" maxlength="30" autocomplete="tel" placeholder="03XX XXXXXXX" required>
+          <label for="email">Email (optional)</label><input id="email" name="email" type="email" maxlength="120" autocomplete="email">
+          <button class="full" id="registerButton" type="submit">Create my loyalty card</button>
+        </form>
+        <div id="registerMessage" class="msg" role="status"></div>
+      </section>
+      <section id="cardView" class="hidden">
+        <h1>Reward Club</h1><p class="sub">A little thank-you for every visit.</p>
+        <p class="rule">Earn <strong>1 stamp</strong> with every purchase of <strong>PKR 1,000 or more</strong>. Collect all <strong>5 stamps</strong> and receive <strong>one free set of nails of your choice</strong>.</p>
+        <div class="headrow"><strong id="customerName" style="font-size:12px">Your stamps</strong><span class="count" id="stampCount">00 / 05</span></div>
+        <div class="stamps" id="stampBoxes"></div><div class="progress"><span id="progressFill" style="width:0%"></span></div>
+        <p id="progressText" class="sub">Five qualifying purchases unlock your reward.</p>
+        <div class="reward"><small>Your reward</small><strong>One free set of nails of your choice</strong><p id="rewardStatus" class="sub"></p></div>
+        <p id="cardMessage" class="msg"></p>
+      </section>
+      <section id="adminView" class="hidden">
+        <h1>Admin dashboard</h1><p class="sub">Manage Nails by Zarsha Reward Club members.</p>
+        <div id="loginPanel">
+          <label for="adminEmail">Admin email</label><input id="adminEmail" type="email" autocomplete="username">
+          <label for="adminPassword">Admin password</label><input id="adminPassword" type="password" autocomplete="current-password">
+          <button class="full" id="loginButton">Sign in</button><div id="loginMessage" class="msg"></div>
+        </div>
+        <div id="dashboardPanel" class="hidden">
+          <p class="tiny" id="signedInAs"></p>
+          <label for="search">Find a customer</label>
+          <div class="row"><input id="search" placeholder="Name, phone or member ID"><button id="searchButton">Search</button></div>
+          <div id="customerResults" style="margin-top:14px"></div>
+          <div id="adminMessage" class="msg"></div>
+          <button class="secondary" id="logoutButton" style="margin-top:12px">Sign out</button>
+        </div>
+      </section>
+    </div>
+    <footer class="footer"><span>NAILS BY ZARSHA</span><span>REWARD CLUB</span></footer>
+  </main>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+  // These two values are intended for the browser. Never put a Supabase secret/service-role key here.
+  const SUPABASE_URL = "https://bhnghmppchxwaflmqtfq.supabase.co";
+  const SUPABASE_PUBLISHABLE_KEY = "PASTE_YOUR_SB_PUBLISHABLE_KEY_HERE";
+  const API_URL = SUPABASE_URL + "/functions/v1/loyalty-api";
+  const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+  const $ = id => document.getElementById(id);
+  const params = new URLSearchParams(location.search);
+  const cardToken = params.get("card") || "";
+  const showAdmin = params.get("admin") === "1";
+  function show(id){["registerView","cardView","adminView"].forEach(x=>$(x).classList.add("hidden"));$(id).classList.remove("hidden")}
+  function errorText(err){return err?.message || "Something went wrong. Please try again."}
+  async function api(action, data={}) {
+    const {data:{session}} = await supabase.auth.getSession();
+    const headers = {"Content-Type":"application/json","apikey":SUPABASE_PUBLISHABLE_KEY};
+    if(session?.access_token) headers.Authorization = "Bearer " + session.access_token;
+    const response = await fetch(API_URL, {method:"POST",headers,body:JSON.stringify({action,...data})});
+    const result = await response.json().catch(()=>({error:"Unexpected server response."}));
+    if(!response.ok) throw new Error(result.error || "Request failed.");
+    return result;
+  }
+  function showCard(data){
+    show("cardView");$("customerName").textContent=data.name+"'s stamps";
+    $("stampCount").textContent=String(data.stamps).padStart(2,"0")+" / 05";
+    $("stampBoxes").innerHTML="";
+    for(let i=0;i<5;i++){const b=document.createElement("div");b.className="stamp"+(i<data.stamps?" on":"");b.textContent=i<data.stamps?"✓":"♡";$("stampBoxes").appendChild(b)}
+    $("progressFill").style.width=(data.stamps/5*100)+"%";
+    $("progressText").textContent=data.stamps>=5?"Your free set is ready to redeem!":(5-data.stamps)+" more qualifying purchase(s) to unlock your reward.";
+    $("rewardStatus").textContent=data.rewardReady?"Reward earned — please show this card to the salon.":"Your reward unlocks after five qualifying purchases.";
+  }
+  async function loadCard(){show("cardView");try{showCard(await api("get-card",{token:cardToken}))}catch(e){$("cardMessage").textContent=errorText(e)}}
+  if(showAdmin) show("adminView"); else if(cardToken) loadCard(); else show("registerView");
+
+  $("registerForm").addEventListener("submit",async e=>{
+    e.preventDefault();const btn=$("registerButton");btn.disabled=true;btn.textContent="Creating card…";$("registerMessage").textContent="";
+    try{
+      const result=await api("register",{name:$("name").value,phone:$("phone").value,email:$("email").value});
+      location.href=location.pathname+"?card="+encodeURIComponent(result.cardToken);
+    }catch(err){$("registerMessage").textContent=errorText(err);btn.disabled=false;btn.textContent="Create my loyalty card"}
+  });
+
+  $("loginButton").addEventListener("click",async()=>{
+    const btn=$("loginButton");btn.disabled=true;$("loginMessage").textContent="";
+    try{
+      const {error}=await supabase.auth.signInWithPassword({email:$("adminEmail").value.trim(),password:$("adminPassword").value});
+      if(error) throw error;
+      $("loginPanel").classList.add("hidden");$("dashboardPanel").classList.remove("hidden");
+      $("signedInAs").textContent="Signed in as "+$("adminEmail").value.trim();await loadCustomers();
+    }catch(e){$("loginMessage").textContent=errorText(e)}
+    finally{btn.disabled=false}
+  });
+  async function loadCustomers(){
+    try{renderCustomers(await api("search-customers",{query:$("search").value}))}
+    catch(e){$("adminMessage").textContent=errorText(e)}
+  }
+  $("searchButton").addEventListener("click",loadCustomers);
+  $("search").addEventListener("keydown",e=>{if(e.key==="Enter")loadCustomers()});
+  $("logoutButton").addEventListener("click",async()=>{await supabase.auth.signOut();$("dashboardPanel").classList.add("hidden");$("loginPanel").classList.remove("hidden");$("adminPassword").value="";show("adminView")});
+
+  function renderCustomers(list){
+    const root=$("customerResults");root.innerHTML="";
+    if(!list.length){root.textContent="No customers found.";return}
+    list.forEach(c=>{
+      const box=document.createElement("div");box.className="customer";
+      const title=document.createElement("b");title.textContent=c.name+" · "+c.stamps+"/5 stamps";
+      const meta=document.createElement("small");meta.textContent=c.customerId+" · "+c.phone;
+      const link=document.createElement("a");link.href=location.pathname+"?card="+encodeURIComponent(c.cardToken);link.target="_blank";link.textContent="Open customer card";link.style.fontSize="11px";link.style.color="#a85f76";
+      const actions=document.createElement("div");actions.className="actions";
+      const amount=document.createElement("input");amount.type="number";amount.min="1";amount.step="0.01";amount.placeholder="Purchase PKR";amount.setAttribute("aria-label","Purchase amount in PKR");
+      const add=document.createElement("button");add.textContent="Record purchase";
+      add.addEventListener("click",async()=>{
+        add.disabled=true;$("adminMessage").textContent="";
+        try{const res=await api("add-purchase",{customerId:c.id,amount:amount.value});$("adminMessage").textContent=res.message;await loadCustomers()}
+        catch(e){$("adminMessage").textContent=errorText(e);add.disabled=false}
+      });
+      actions.append(amount,add);
+      if(c.stamps>=5){
+        const redeem=document.createElement("button");redeem.className="secondary";redeem.textContent="Redeem free set";
+        redeem.addEventListener("click",async()=>{
+          if(!confirm("Confirm that the free nail set has been provided?"))return;
+          redeem.disabled=true;
+          try{const res=await api("redeem-reward",{customerId:c.id});$("adminMessage").textContent=res.message;await loadCustomers()}
+          catch(e){$("adminMessage").textContent=errorText(e);redeem.disabled=false}
+        });actions.appendChild(redeem);
+      }
+      box.append(title,meta,link,actions);root.appendChild(box);
+    });
+  }
+</script>
+</body>
+</html>
